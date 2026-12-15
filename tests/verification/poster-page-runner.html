@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>战绩图二级页面验证 · 模拟数据</title><style>body{margin:20px;background:#171619;color:#e4d9c9;font:14px system-ui}iframe{display:block;box-sizing:content-box;border:1px solid #8c785c;margin-top:18px}</style></head><body><h1>战绩图二级页面验证</h1><p id="status">正在验证…</p><div id="stage"></div><script type="module">
+const sizes=[[1280,800],[768,1024],[844,390],[360,780],[390,844]],results=[];
+const cases=[...sizes.map(size=>[...size,'web']),...sizes.map(size=>[...size,'immersive']),[390,844,'embedded']];
+for(const [width,height,container]of cases){
+ const iframe=document.createElement('iframe');iframe.width=width;iframe.height=height;document.getElementById('stage').replaceChildren(iframe);
+ const done=new Promise(resolve=>{const handler=event=>{if(event.source!==iframe.contentWindow||event.origin!==location.origin||event.data?.type!=='poster-page-checks')return;removeEventListener('message',handler);resolve(event.data.result);};addEventListener('message',handler);});
+ iframe.src='/fixture/index.html'+(container==='web'?'':'?container='+container);results.push(await done);document.getElementById('status').textContent='已完成 '+results.length+' / '+cases.length+' 种尺寸';
+}
+const result={passed:results.every(x=>x.passed),results};document.getElementById('status').textContent=(result.passed?'全部通过':'发现问题')+' · '+results.map(item=>(item.container||'unknown')+' '+item.width+'×'+item.height+'：'+(item.passed?'通过':item.error)).join('；');await fetch('/result',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(result)});
+</script></body></html>

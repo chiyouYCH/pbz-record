@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#111113">
+  <title>影之刃零战绩 · 我的影境档案</title><link rel="stylesheet" href="./style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<div class="scene-backdrop" aria-hidden="true"></div>
+<div class="page" id="home-page">
+  <header class="masthead"><a class="brand" href="#top" aria-label="影之刃零战绩首页"><span class="brand-mark" aria-hidden="true">零</span><span>影之刃零战绩</span></a><span class="session-pill" id="session-pill">读取中</span></header>
+  <main id="top">
+    <section class="account-card">
+      <div class="identity"><div class="avatar" id="avatar" aria-hidden="true">未关联</div><div><h1 id="nickname">我的战绩</h1><p class="account-progress" id="progress" hidden>—</p></div></div>
+      <div class="account-actions"><button id="link-account" class="primary" disabled>关联并同步</button><button id="sync-now" class="compact" disabled hidden>同步战绩</button><button id="reset-account" class="text-button" disabled hidden>重新关联</button></div>
+    </section>
+    <section class="connection-strip" id="connection-strip" aria-live="polite"><span class="status-dot" id="status-dot" aria-hidden="true"></span><p id="connection-message">正在读取战绩…</p></section>
+    <details id="sync-guide" class="sync-guide" hidden>
+      <summary id="sync-guide-title">首次同步</summary>
+      <div class="sync-guide-body">
+        <p id="sync-guide-device" class="sync-guide-device">首次同步请在安装游戏的 Windows 电脑上完成，此后手机可直接查看。</p>
+        <a id="tutorial-video" class="tutorial-video" href="https://www.bilibili.com/video/BV1qTxC6mEug/" target="_blank" rel="noopener noreferrer"><span class="tutorial-play" aria-hidden="true">▶</span><span><strong>观看视频教程</strong><small>首次同步、账号关联与战绩分享</small></span><span class="tutorial-arrow" aria-hidden="true">↗</span></a>
+        <p class="tutorial-download">电脑助手下载方式见视频评论区。</p>
+        <ol class="sync-guide-steps">
+          <li><div><h3>打开电脑助手</h3><p>在游戏电脑上双击“影之刃零战绩助手.exe”，等待战绩显示。</p></div></li>
+          <li><div><h3>打开战绩页</h3><p>助手中点“打开默认浏览器”，再点“使用已登录的B站账号继续”。</p></div></li>
+          <li><div><h3>自动同步战绩</h3><p>战绩页会自动关联当前已登录的B站账号。首次如有授权提示，按提示确认；看到“已同步”即可。</p></div></li>
+        </ol>
+        <div class="sync-guide-actions"><p id="sync-guide-next">已启动电脑助手？完成浏览器关联后，在这里同步。</p><button id="guide-link-account" class="primary" type="button" disabled>关联并同步</button></div>
+        <p>挑战龙柱时请保持电脑助手运行，各地点的尝试和击败会分别记录。用时展示助手已记录的最佳成绩，读到更好成绩时更新；暂未取得的用时不展示。</p>
+      </div>
+    </details>
+    <div id="report-section" hidden>
+      <label class="progress-picker" id="progress-picker" hidden><span>周目</span><select id="progress-select" aria-label="选择查看的周目"></select></label>
+      <section class="metrics" aria-label="战绩概要">
+        <article><span>累计身陨</span><strong id="total-deaths" class="rose">—</strong></article>
+        <article><span title="当前周目与难度，不同遭遇或阶段分别计数">Boss击败数</span><strong id="boss-kills">—</strong></article>
+        <article><span>本地成就</span><strong id="achievement-count" class="gold">—</strong></article>
+        <article><span>时长</span><strong id="play-time" class="metric-time">—</strong></article>
+      </section>
+      <nav class="section-nav" aria-label="战绩分区"><a href="#boss-records">Boss 战绩</a><a href="#equipment-records">当前装备</a><button id="open-poster-from-nav" type="button" disabled>生成战绩图 <span aria-hidden="true">↗</span></button></nav>
+      <section class="challenge-highlight" id="challenge-highlight" hidden><span class="highlight-mark" aria-hidden="true"></span><div><p class="highlight-label">尝试最多</p><p id="challenge-name">—</p></div><div class="highlight-number"><strong id="challenge-attempts">—</strong><span>次尝试</span></div></section>
+      <section class="boss-section" id="boss-records">
+        <div class="section-heading"><div><h2>Boss 战绩</h2></div><span class="record-count" id="visible-records">—</span></div>
+        <div class="boss-toolbar"><div class="record-filters" role="group" aria-label="按击败状态筛选"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="cleared" aria-pressed="false">已击败</button><button type="button" data-filter="pending" aria-pressed="false">无击败记录</button></div><label class="record-order">排序<select id="record-order" aria-label="战斗记录排序"><option value="default">记录倒序</option><option value="attempts">尝试次数</option></select></label></div>
+        <div class="boss-grid" id="boss-grid"></div>
+      </section>
+      <section class="equipment-section" id="equipment-records"><div class="section-heading"><div><h2 id="equipment-title">当前装备</h2></div><span class="record-count" id="equipment-count">—</span></div><p class="equipment-note" id="equipment-note" hidden></p><div class="equipment-groups" id="equipment-groups"></div></section>
+      <section class="share-card" id="share-records"><div><h2>分享战绩</h2></div><button id="make-poster" class="primary" disabled>生成战绩图 ↗</button></section>
+      <div class="data-caption"><span id="report-updated">—</span></div>
+    </div>
+
+    <p id="action-message" class="action-message" role="status" hidden></p>
+  </main>
+  <footer><details class="data-settings"><summary>数据管理</summary><p>挑战时保持新版电脑助手运行，可记录每次新击败时的装备。历史击败无法补录装备。</p><p>清除已同步战绩后，可重新体验首次同步。电脑里的游戏存档不受影响。</p><button id="clear-cloud" type="button" class="text-button" disabled>清除已同步战绩</button></details><details class="asset-sources"><summary>素材来源</summary><p>游戏图像版权归原权利方。背景：游戏官网；装备：游民星空；Boss：游戏内图鉴。</p></details></footer>
+</div>
+<dialog id="clear-cloud-dialog" aria-labelledby="clear-cloud-title" aria-describedby="clear-cloud-description">
+  <h2 id="clear-cloud-title">清除已同步战绩？</h2>
+  <p id="clear-cloud-description">请先关闭电脑助手及其他战绩页面，避免重新上传。确认后将清除当前B站账号在本工具中的云端战绩，电脑里的游戏存档保留，之后可重新关联同步。</p>
+  <div class="clear-cloud-actions"><button id="cancel-clear-cloud" type="button" class="secondary" autofocus>取消</button><button id="confirm-clear-cloud" type="button" class="primary">确认清除</button></div>
+  <p id="clear-cloud-error" role="alert" hidden></p>
+</dialog>
+<dialog id="victory-dialog" class="victory-dialog" aria-labelledby="victory-title">
+  <div class="section-heading"><h2 id="victory-title">击败时装备</h2><button id="close-victory" type="button" class="text-button" aria-label="关闭击败装备">关闭</button></div>
+  <label class="victory-selector">击败记录<select id="victory-record"></select></label>
+  <div id="victory-equipment" class="equipment-groups"></div>
+  <button id="share-victory" type="button" class="primary">生成这次的战绩图</button>
+</dialog>
+<section id="poster-page" class="poster-page" aria-labelledby="poster-page-title" hidden>
+  <header class="poster-page-header"><button id="back-from-poster" class="text-button" type="button">← 返回战绩</button><h1 id="poster-page-title">生成战绩图</h1><button id="edit-poster" class="text-button" type="button" hidden>重新选择</button></header>
+  <div id="poster-scroll" class="poster-page-body"><div class="poster-page-content">
+    <section id="poster-settings" aria-label="生成设置"><fieldset class="poster-modes"><legend>展示哪些 Boss</legend>
+      <label class="poster-mode-choice"><input type="radio" name="poster-mode" value="all" id="poster-mode-all" checked><span><strong>全部 Boss</strong><small id="poster-all-note">当前存档的全部记录</small></span></label>
+      <label class="poster-mode-choice"><input type="radio" name="poster-mode" value="custom" id="poster-mode-custom"><span><strong>自选 Boss</strong><small>单个大图或多项合辑</small></span></label>
+    </fieldset><fieldset class="poster-picker" id="custom-boss-picker" hidden><legend>勾选想展示的 Boss</legend><div class="poster-picker-toolbar"><p>可选单个或多个。</p><button type="button" id="clear-poster-selection" class="text-button">清空选择</button></div><div class="poster-boss-options" id="poster-boss-options"></div></fieldset><section id="poster-victory-settings" class="victory-settings" hidden><label class="victory-selector">展示哪次击败的装备<select id="poster-victory-record"></select></label><p id="poster-victory-note" class="subtle"></p></section></section>
+    <section id="poster-section" class="poster-section" aria-label="战绩图预览" hidden><img id="poster" alt="战绩图片"></section>
+  </div></div>
+  <div class="poster-page-footer"><div class="poster-footer-content"><p id="poster-page-message" class="action-message" role="status" hidden></p>
+    <div id="poster-generate" class="poster-generate"><div><span class="poster-selection-count" id="poster-selection-count"></span><p id="poster-selection-hint" class="subtle" role="status" aria-live="polite"></p></div><button id="confirm-poster" class="primary">生成图片</button></div>
+    <div id="poster-actions" hidden><nav class="poster-pagination" id="poster-pagination" aria-label="战绩图片翻页" hidden><button id="poster-prev" class="secondary" aria-label="上一张战绩图">上一张</button><span id="poster-page-count" aria-live="polite"></span><button id="poster-next" class="secondary" aria-label="下一张战绩图">下一张</button></nav><div class="poster-actions"><button id="save-poster" class="primary">保存图片</button><button id="share-poster" class="secondary" hidden>分享图片</button></div><p class="small" id="poster-save-hint"></p></div>
+  </div></div>
+</section>
+<script type="module" src="./app.js"></script>
+</body></html>

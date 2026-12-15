@@ -1,0 +1,11 @@
+{
+  "name": "pbz-record",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check dist/app.js && node --check dist/toy-container.js && node --check dist/equipment-view.js && node --check dist/connection.js && node --check dist/browser-channel.js && node --check windows/gui/browser-connect/connect.js && node --check dist/report.js && node --check dist/poster.js && node --check windows/gui/prepare-display.mjs && node --check windows/cli.mjs && node --check dist/display.js && node --check dist/boss-art.js && node --check dist/equipment-catalog.js && node --test tests/toy-container.test.mjs tests/equipment.test.mjs tests/poster.test.mjs tests/display.test.mjs tests/report.test.js tests/connection.test.mjs tests/browser-channel.test.mjs windows/tests/cli.test.mjs windows/tests/gui-backend.test.mjs windows/tests/browser-bridge.test.mjs windows/tests/browser-connect.test.mjs windows/tests/discovery.test.mjs windows/tests/pbzs.test.mjs windows/tests/stats.test.mjs windows/tests/cycles.test.mjs windows/tests/sync.test.mjs windows/tests/dragon-tracker.test.mjs windows/tests/victory-tracker.test.mjs",
+    "serve": "python3 -m http.server 8767 --bind 127.0.0.1 --directory dist"
+  },
+  "license": "MIT",
+  "version": "1.1.21"
+}

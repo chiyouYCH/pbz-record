@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "gameId": "4115450",
+  "source": "demo",
+  "capturedAt": "2026-10-30T08:00:00Z",
+  "slot": "DEMO_SLOT",
+  "cycle": "演示周目",
+  "difficulty": "演示难度",
+  "gameVersion": null,
+  "totalDeaths": 73,
+  "playTimeSeconds": 19188,
+  "bosses": [
+    {
+      "id": "demo_boss_001",
+      "name": "演示 Boss 1",
+      "attempts": 37,
+      "kills": 1,
+      "bestTimeMs": 127000
+    },
+    {
+      "id": "demo_boss_002",
+      "name": "演示 Boss 2",
+      "attempts": 13,
+      "kills": 1,
+      "bestTimeMs": 197000
+    },
+    {
+      "id": "demo_boss_003",
+      "name": "演示 Boss 3",
+      "attempts": 13,
+      "kills": 1,
+      "bestTimeMs": 144000
+    },
+    {
+      "id": "demo_boss_004",
+      "name": "演示 Boss 4",
+      "attempts": 1,
+      "kills": 1,
+      "bestTimeMs": 133000
+    },
+    {
+      "id": "demo_boss_005",
+      "name": "演示 Boss 5",
+      "attempts": 1,
+      "kills": 1,
+      "bestTimeMs": 166000
+    },
+    {
+      "id": "demo_boss_006",
+      "name": "演示 Boss 6",
+      "attempts": 1,
+      "kills": 1,
+      "bestTimeMs": 34000
+    }
+  ]
+}
